@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CropCare AI - Sugarcane Disease Detection & Management</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { 
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; 
+      margin: 0; 
+      padding: 0;
+      background: #f8fafc;
+      min-height: 100vh;
+    }
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 16px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 0.8; }
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 80px 24px 60px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      margin: 0 0 16px 0;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 20px;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+    .features {
+      max-width: 1400px;
+      margin: -40px auto 40px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); }
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      color: #1f2937;
+    }
+    .feature-card p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 14px;
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 40px 24px; }
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 800;
+      color: #1f2937;
+      margin: 0 0 40px 0;
+    }
+    .upload-section {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .upload-section h2 {
+      margin: 0 0 24px 0;
+      font-size: 24px;
+      color: #1f2937;
+    }
+    .muted { color: #6b7280; font-size: 13px; }
+    .card { 
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px; 
+      padding: 24px; 
+      margin-bottom: 20px; 
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+    .card h3 { 
+      margin: 0 0 16px 0; 
+      font-size: 18px; 
+      font-weight: 700;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+    .col { min-width: 0; }
+    .btn { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white; 
+      padding: 12px 24px; 
+      border: 0; 
+      border-radius: 10px; 
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    .btn:hover:not(:disabled) { 
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+    .btn:disabled { 
+      background: #9ca3af; 
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    img { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .pill { 
+      display:inline-block; 
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      color:#065f46; 
+      border:1px solid #a7f3d0; 
+      padding:6px 12px; 
+      border-radius:999px; 
+      font-size:12px;
+      font-weight: 600;
+    }
+    .treat-list { list-style: none; padding-left: 0; }
+    .treat-list li { 
+      margin: 12px 0; 
+      padding: 12px;
+      background: #f9fafb;
+      border-radius: 8px;
+      border-left: 3px solid #667eea;
+    }
+    .treat-list li strong { color: #1f2937; }
+    .grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px; }
+    .chatbox { display:flex; flex-direction:column; height: 500px; }
+    .chat-messages { 
+      flex:1; 
+      overflow:auto; 
+      background: linear-gradient(to bottom, #f9fafb, #ffffff);
+      border:1px solid #e5e7eb; 
+      border-radius:12px; 
+      padding:16px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .msg { margin:10px 0; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .msg.user { text-align:right; }
+    .msg.user .bubble { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    }
+    .msg.bot .bubble { 
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      color:#3730a3;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .bubble { display:inline-block; padding:10px 14px; border-radius:16px; max-width:80%; font-size: 14px; line-height: 1.5; }
+    .chat-input { display:flex; gap:10px; margin-top:12px; }
+    input[type="text"], input[type="number"], select { 
+      flex:1; 
+      padding:12px 14px; 
+      border:2px solid #e5e7eb; 
+      border-radius:10px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus { 
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    input[type="file"] {
+      padding: 12px;
+      border: 2px dashed #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    input[type="file"]:hover { border-color: #667eea; }
+    .upload-section { display: flex; gap: 12px; align-items: center; }
+    .icon { width: 20px; height: 20px; }
+    @media (max-width: 900px){ .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span>🌾</span>
+        <span>CropCare AI</span>
+      </div>
+      <div class="nav-links">
+        <a href="#detect">Detect</a>
+        <a href="#treatments">Treatments</a>
+        <a href="#planner">Planner</a>
+        <a href="#assistant">Assistant</a>
+        <span id="modelStatus" class="pill">Checking...</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>🌾 AI-Powered Sugarcane Disease Detection</h1>
+    <p>Upload a leaf image to instantly detect diseases, get severity analysis, and receive personalized treatment recommendations</p>
+  </section>
+
+  <!-- Features -->
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">🔍</div>
+      <h3>Instant Detection</h3>
+      <p>AI analyzes leaf images in seconds</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Severity Analysis</h3>
+      <p>Know how serious the infection is</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💊</div>
+      <h3>Treatment Plans</h3>
+      <p>Get organic & chemical options</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌤️</div>
+      <h3>Weather-Based Planning</h3>
+      <p>Optimal spray schedules</p>
+    </div>
+  </div>
+
+  <div class="container">
+  <!-- Upload Section -->
+  <div id="detect" class="upload-section">
+    <h2>📸 Upload Leaf Image for Analysis</h2>
+    <p class="muted" style="margin-bottom:20px">Take a clear photo of the affected sugarcane leaf and upload it below</p>
+    <div style="display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:wrap;">
+      <input id="fileInput" type="file" accept="image/*" />
+      <button id="predictBtn" class="btn" disabled>🔍 Analyze Image</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <div class="card">
+        <h3>🖼️ Image Preview</h3>
+        <img id="preview" alt="preview" />
+      </div>
+      <div class="card">
+        <h3>🎯 Diagnosis Result</h3>
+        <div id="result">No prediction yet.</div>
+        <div id="conf" class="muted"></div>
+        <div id="severity" class="muted"></div>
+      </div>
+      <div id="treatments">
+        <h2 class="section-title" style="margin-top:40px;">💊 Treatment Recommendations</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>🌱 Organic & Preventive</h3>
+            <div id="treatmentsOrgPrev" class="muted">No data.</div>
+          </div>
+          <div class="card">
+            <h3>⚗️ Chemical (Always follow label)</h3>
+            <div id="treatmentsChem" class="muted">No data.</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🛒 Buy & How to Use</h3>
+          <div id="buyUse" class="muted">No items.</div>
+        </div>
+      </div>
+      <div id="planner">
+        <h2 class="section-title" style="margin-top:40px;">📅 Spray Planning</h2>
+      </div>
+      <div class="card">
+        <h3>📅 Manual Plan (Severity + Weather)</h3>
+        <div class="muted" style="margin-bottom:8px">Create a plan using the predicted label, severity, and optional weather.</div>
+        <div style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; margin-bottom:8px">
+          <div>
+            <label class="muted">Rain probability (%)</label>
+            <input id="rainProb" type="number" min="0" max="100" placeholder="e.g., 60" style="width:100%; padding:8px; border:1px solid #e5e7eb; border-radius:8px" />
+          </div>
+          <div>
+            <label class="muted">Wind (kph)</label>
+            <input id="windKph" type="number" min="0" placeholder="e.g., 22" style="width:100%; padding:8px; border:1px solid #e5e7eb; border-radius:8px" />
+          </div>
+        </div>
+        <button id="planBtn" class="btn" disabled>Generate Plan</button>
+        <div id="planView" class="muted" style="margin-top:10px">No plan yet.</div>
+      </div>
+      <div class="card">
+        <h3>🌤️ Auto Plan by Location (Weather)</h3>
+        <div class="muted" style="margin-bottom:8px">Enter location to fetch forecast and schedule sprays on suitable days.</div>
+        <div style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; margin-bottom:8px">
+          <div>
+            <label class="muted">Latitude</label>
+            <input id="lat" type="number" step="0.0001" placeholder="e.g., 12.9716" style="width:100%; padding:8px; border:1px solid #e5e7eb; border-radius:8px" />
+          </div>
+          <div>
+            <label class="muted">Longitude</label>
+            <input id="lon" type="number" step="0.0001" placeholder="e.g., 77.5946" style="width:100%; padding:8px; border:1px solid #e5e7eb; border-radius:8px" />
+          </div>
+          <div style="grid-column: 1 / -1; display:flex; gap:8px; align-items:center;">
+            <button id="geoBtn" class="btn" type="button">Use my location</button>
+            <span id="geoStatus" class="muted"></span>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="muted">OpenWeather API Key (optional)</label>
+            <input id="owmKey" type="text" placeholder="Paste API key here to override server env" style="width:100%; padding:8px; border:1px solid #e5e7eb; border-radius:8px" />
+          </div>
+        </div>
+        <button id="planAutoBtn" class="btn" disabled>Generate Auto Plan (Weather)</button>
+        <div id="planAutoView" class="muted" style="margin-top:10px">No plan yet.</div>
+        <div class="muted" style="margin-top:6px; font-size:12px">Note: Set OPENWEATHER_API_KEY on the server for live forecast.</div>
+      </div>
+      <div class="card">
+        <h3>📚 All Treatments (Browse)</h3>
+        <div class="muted" style="margin-bottom:8px">Browse recommendations for any disease, including buy links and how to use.</div>
+        <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px">
+          <label for="kbSelect" class="muted">Disease</label>
+          <select id="kbSelect"></select>
+        </div>
+        <div id="kbView" class="muted">Loading...</div>
+        <div class="muted" style="margin-top:8px; font-size:12px">Always follow your local pesticide label, PHI/REI, and PPE requirements.</div>
+      </div>
+    </div>
+    <div class="col">
+      <div id="assistant">
+        <h2 class="section-title" style="margin-top:40px;">💬 Crop Assistant</h2>
+      </div>
+      <div class="card chatbox">
+        <h3>Ask Questions</h3>
+        <div class="muted" style="margin-bottom:12px;">Ask me about: dosage, timing, safety, organic options, prevention, or symptoms</div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <div class="chat-input">
+          <input id="chatInput" type="text" placeholder="e.g., How much should I apply? When is the best time?" />
+          <button id="chatSend" class="btn">Send</button>
+        </div>
+        <div class="muted" style="margin-top:6px">💡 Tip: Upload an image first for disease-specific advice!</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const predictBtn = document.getElementById('predictBtn');
+    const preview = document.getElementById('preview');
+    const result = document.getElementById('result');
+    const conf = document.getElementById('conf');
+    const treatmentsOrgPrev = document.getElementById('treatmentsOrgPrev');
+    const treatmentsChem = document.getElementById('treatmentsChem');
+    const buyUse = document.getElementById('buyUse');
+    const kbSelect = document.getElementById('kbSelect');
+    const kbView = document.getElementById('kbView');
+    const rainProb = document.getElementById('rainProb');
+    const windKph = document.getElementById('windKph');
+    const planBtn = document.getElementById('planBtn');
+    const planView = document.getElementById('planView');
+    const lat = document.getElementById('lat');
+    const lon = document.getElementById('lon');
+    const planAutoBtn = document.getElementById('planAutoBtn');
+    const planAutoView = document.getElementById('planAutoView');
+    const geoBtn = document.getElementById('geoBtn');
+    const geoStatus = document.getElementById('geoStatus');
+    const modelStatus = document.getElementById('modelStatus');
+
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+
+    let lastLabel = null;
+    let lastSeverityLevel = null;
+    let lastSeverityPercent = null;
+    let KB = null;
+    let chatHistory = [];  // Store conversation history
+
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files[0];
+      predictBtn.disabled = !f;
+      if (f) {
+        const url = URL.createObjectURL(f);
+        preview.src = url;
+      }
+    });
+
+    // Generate Auto Plan by Location
+    geoBtn.addEventListener('click', () => {
+      geoStatus.textContent = 'Locating...';
+      if (!navigator.geolocation) {
+        geoStatus.textContent = 'Geolocation not supported by this browser.';
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          lat.value = latitude.toFixed(4);
+          lon.value = longitude.toFixed(4);
+          geoStatus.textContent = `Set to ${lat.value}, ${lon.value}`;
+        },
+        (err) => {
+          geoStatus.textContent = 'Failed to get location: ' + (err && err.message ? err.message : 'unknown error');
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    });
+    planAutoBtn.addEventListener('click', async () => {
+      if (!lastLabel) { planAutoView.textContent = 'No label yet. Run a prediction first.'; return; }
+      if (!lat.value || !lon.value) { planAutoView.textContent = 'Please enter latitude and longitude.'; return; }
+      planAutoView.textContent = 'Generating auto plan...';
+      try {
+        const resp = await fetch('/api/plan_auto', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+          label: lastLabel,
+          severity_level: lastSeverityLevel,
+          severity_percent: lastSeverityPercent,
+          lat: Number(lat.value),
+          lon: Number(lon.value),
+          days: 7,
+          api_key: (document.getElementById('owmKey').value || undefined)
+        })});
+        const data = await resp.json();
+        if (!resp.ok) { planAutoView.textContent = data.error || 'Failed to create auto plan.'; return; }
+        const steps = data.steps || [];
+        const chosen = data.weather_day;
+        const fc = data.forecast || [];
+        const stepsHtml = steps.length ? `<ol class="treat-list">${steps.map(s => `
+          <li>
+            <div><strong>Day ${s.day_offset}:</strong> ${s.action || 'Spray'}</div>
+            ${s.product ? `<div class='muted'>Product: ${s.product}</div>` : ''}
+            ${s.dose ? `<div class='muted'>Dose: ${s.dose}</div>` : ''}
+            ${s.instructions ? `<div class='muted'>How to use: ${s.instructions}</div>` : ''}
+            ${(s.links && (s.links.search || s.links.flipkart || s.links.amazon)) ? `<div style='margin-top:4px'>
+              ${s.links.search ? `<a href='${s.links.search}' target='_blank' rel='noopener noreferrer'>Buy (Search)</a>` : ''}
+              ${s.links.flipkart ? ` | <a href='${s.links.flipkart}' target='_blank' rel='noopener noreferrer'>Flipkart</a>` : ''}
+              ${s.links.amazon ? ` | <a href='${s.links.amazon}' target='_blank' rel='noopener noreferrer'>Amazon</a>` : ''}
+            </div>` : ''}
+          </li>`).join('')}</ol>` : 'No steps.';
+        const chosenHtml = chosen ? `<div class='muted' style='margin-top:6px'>Chosen first-spray day: Day ${chosen.day_offset} (rain ${chosen.rain_prob}%, wind ${chosen.wind_kph} kph)</div>` : '';
+        const fcHtml = fc.length ? `<div style='margin-top:8px'><strong>Forecast (next days)</strong><ul class='treat-list'>${fc.map(d => `<li>Day ${d.day_offset}: rain ${d.rain_prob}% · wind ${d.wind_kph} kph</li>`).join('')}</ul></div>` : '';
+        planAutoView.innerHTML = stepsHtml + chosenHtml + fcHtml;
+      } catch(e) {
+        planAutoView.textContent = 'Error contacting auto planner API.';
+      }
+    });
+
+    // Generate Spray Plan
+    planBtn.addEventListener('click', async () => {
+      if (!lastLabel) { planView.textContent = 'No label yet. Run a prediction first.'; return; }
+      planView.textContent = 'Generating plan...';
+      const weather = {};
+      if (rainProb.value) weather.rain_prob = Number(rainProb.value);
+      if (windKph.value) weather.wind_kph = Number(windKph.value);
+      try {
+        const resp = await fetch('/api/plan', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+          label: lastLabel,
+          severity_level: lastSeverityLevel,
+          severity_percent: lastSeverityPercent,
+          weather
+        })});
+        const data = await resp.json();
+        if (!resp.ok) { planView.textContent = data.error || 'Failed to create plan.'; return; }
+        const steps = data.steps || [];
+        if (!steps.length) { planView.textContent = 'No steps.'; return; }
+        planView.innerHTML = `<ol class="treat-list">${steps.map(s => `
+          <li>
+            <div><strong>Day ${s.day_offset}:</strong> ${s.action || 'Spray'}</div>
+            ${s.product ? `<div class='muted'>Product: ${s.product}</div>` : ''}
+            ${s.dose ? `<div class='muted'>Dose: ${s.dose}</div>` : ''}
+            ${s.instructions ? `<div class='muted'>How to use: ${s.instructions}</div>` : ''}
+            ${(s.links && (s.links.search || s.links.flipkart || s.links.amazon)) ? `<div style='margin-top:4px'>
+              ${s.links.search ? `<a href='${s.links.search}' target='_blank' rel='noopener noreferrer'>Buy (Search)</a>` : ''}
+              ${s.links.flipkart ? ` | <a href='${s.links.flipkart}' target='_blank' rel='noopener noreferrer'>Flipkart</a>` : ''}
+              ${s.links.amazon ? ` | <a href='${s.links.amazon}' target='_blank' rel='noopener noreferrer'>Amazon</a>` : ''}
+            </div>` : ''}
+          </li>`).join('')}</ol>`
+        + ((data.notes && data.notes.length) ? `<div class='muted' style='margin-top:8px'>Notes: ${data.notes.join(' ')}</div>` : '');
+      } catch(e) {
+        planView.textContent = 'Error contacting planner API.';
+      }
+    });
+
+    predictBtn.addEventListener('click', async () => {
+      const f = fileInput.files[0];
+      if (!f) return;
+      result.textContent = 'Predicting...';
+      conf.textContent = '';
+      document.getElementById('severity').textContent = '';
+      treatmentsOrgPrev.textContent = 'Loading...';
+      treatmentsChem.textContent = '';
+      buyUse.textContent = '';
+      planView.textContent = 'No plan yet.';
+      planBtn.disabled = true;
+      planAutoBtn.disabled = true;
+      const form = new FormData();
+      form.append('file', f);
+      try {
+        const resp = await fetch('/api/predict', { method: 'POST', body: form });
+        const data = await resp.json();
+        if (!resp.ok) {
+          result.textContent = data.error || 'Prediction failed.';
+          treatmentsOrgPrev.textContent = '';
+          treatmentsChem.textContent = '';
+          return;
+        }
+        lastLabel = data.label;
+        result.innerHTML = `<strong>Label:</strong> ${data.label}`;
+        conf.textContent = `Confidence: ${(data.confidence*100).toFixed(1)}%`;
+        const sev = document.getElementById('severity');
+        if (typeof data.severity_percent === 'number' && data.severity_level) {
+          sev.textContent = `Severity: ${data.severity_level} (${data.severity_percent}%)`;
+          lastSeverityLevel = data.severity_level;
+          lastSeverityPercent = data.severity_percent;
+          planBtn.disabled = false;
+          planAutoBtn.disabled = false;
+        } else {
+          sev.textContent = '';
+          lastSeverityLevel = null;
+          lastSeverityPercent = null;
+          planBtn.disabled = true;
+          planAutoBtn.disabled = true;
+        }
+
+        const rec = data.recommendations || {};
+        const orgList = [];
+        if (rec.organic && rec.organic.length) orgList.push(`<li><strong>Organic:</strong> ${rec.organic.join(', ')}</li>`);
+        if (rec.preventive && rec.preventive.length) orgList.push(`<li><strong>Preventive:</strong> ${rec.preventive.join(', ')}</li>`);
+        treatmentsOrgPrev.innerHTML = orgList.length ? `<ul class="treat-list">${orgList.join('')}</ul>` : 'No organic/preventive items in KB.';
+
+        if (rec.chemical && rec.chemical.length) {
+          treatmentsChem.innerHTML = `<ul class="treat-list">${rec.chemical.map(c => `
+            <li>
+              <div><strong>${c.name}</strong> <span class='muted'>(${c.dose || ''})</span></div>
+              ${c.instructions ? `<div class='muted' style='margin-top:2px'>Instructions: ${c.instructions}</div>` : ''}
+              <div style='margin-top:4px'>
+                ${c.buy ? `<a href='${c.buy}' target='_blank' rel='noopener noreferrer'>Buy (Search)</a>` : ''}
+                ${c.buy_flipkart ? ` | <a href='${c.buy_flipkart}' target='_blank' rel='noopener noreferrer'>Flipkart</a>` : ''}
+                ${c.buy_amazon ? ` | <a href='${c.buy_amazon}' target='_blank' rel='noopener noreferrer'>Amazon</a>` : ''}
+              </div>
+            </li>`).join('')}</ul>`;
+          // Also populate explicit Buy & How to Use panel
+          buyUse.innerHTML = `<ul class="treat-list">${rec.chemical.map(c => `
+            <li>
+              <div><strong>${c.name}</strong></div>
+              ${c.dose ? `<div class='muted'>Dose: ${c.dose}</div>` : ''}
+              ${c.instructions ? `<div class='muted'>How to use: ${c.instructions}</div>` : ''}
+              <div style='margin-top:4px'>
+                ${c.buy ? `<a href='${c.buy}' target='_blank' rel='noopener noreferrer'>Buy (Search)</a>` : ''}
+                ${c.buy_flipkart ? ` | <a href='${c.buy_flipkart}' target='_blank' rel='noopener noreferrer'>Flipkart</a>` : ''}
+                ${c.buy_amazon ? ` | <a href='${c.buy_amazon}' target='_blank' rel='noopener noreferrer'>Amazon</a>` : ''}
+              </div>
+            </li>`).join('')}</ul>`;
+        } else {
+          treatmentsChem.textContent = 'No chemical items in KB.';
+          buyUse.textContent = 'No items.';
+        }
+      } catch (e) {
+        result.textContent = 'Error calling API.';
+        treatmentsOrgPrev.textContent = '';
+        treatmentsChem.textContent = '';
+      }
+    });
+
+    // Chat helpers
+    function addMsg(role, text){
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+      div.appendChild(bubble);
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    async function sendChat(){
+      const message = chatInput.value.trim();
+      if (!message) return;
+      addMsg('user', message);
+      chatInput.value = '';
+      
+      try{
+        const resp = await fetch('/api/chat', { 
+          method:'POST', 
+          headers:{'Content-Type':'application/json'}, 
+          body: JSON.stringify({ 
+            message, 
+            label: lastLabel
+          }) 
+        });
+        const data = await resp.json();
+        const reply = data.reply || 'No response received.';
+        addMsg('bot', reply);
+      } catch(e){ 
+        addMsg('bot', 'Error contacting chatbot. Please try again.'); 
+      }
+    }
+    chatSend.addEventListener('click', sendChat);
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
+
+    // Health check
+    (async function(){
+      try {
+        const r = await fetch('/api/health');
+        const h = await r.json();
+        modelStatus.textContent = h.model_loaded ? `Model loaded on ${h.device}` : 'Model not loaded';
+        modelStatus.style.background = h.model_loaded ? '#ecfdf5' : '#fef3c7';
+        modelStatus.style.color = h.model_loaded ? '#065f46' : '#92400e';
+        modelStatus.style.border = h.model_loaded ? '1px solid #a7f3d0' : '1px solid #fcd34d';
+      } catch(e) {
+        modelStatus.textContent = 'Health check failed';
+        modelStatus.style.background = '#fee2e2';
+        modelStatus.style.color = '#991b1b';
+        modelStatus.style.border = '1px solid #fecaca';
+      }
+    })();
+
+    // Load full KB and enable browsing of all diseases
+    (async function(){
+      try {
+        const r = await fetch('/api/kb');
+        const data = await r.json();
+        KB = data.treatments || {};
+        const labels = (data.labels || Object.keys(KB)).sort();
+        kbSelect.innerHTML = labels.map(l => `<option value="${l}">${l}</option>`).join('');
+        function renderKB(label){
+          const t = KB[label] || {};
+          const org = t.organic && t.organic.length ? `<li><strong>Organic:</strong> ${t.organic.join(', ')}</li>` : '';
+          const prev = t.preventive && t.preventive.length ? `<li><strong>Preventive:</strong> ${t.preventive.join(', ')}</li>` : '';
+          const notes = t.notes && t.notes.length ? `<li><strong>Notes:</strong> ${t.notes.join(' ')}</li>` : '';
+          let chem = '';
+          if (t.chemical && t.chemical.length) {
+            chem = `<div style="margin-top:8px"><strong>Chemicals</strong><ul class="treat-list">${t.chemical.map(c => `
+              <li>
+                <div><strong>${c.name || ''}</strong> ${c.dose ? `<span class='muted'>(${c.dose})</span>` : ''}</div>
+                ${c.instructions ? `<div class='muted'>How to use: ${c.instructions}</div>` : ''}
+                ${c.buy ? `<div style='margin-top:4px'><a href='${c.buy}' target='_blank' rel='noopener noreferrer'>Buy online</a></div>` : ''}
+              </li>`).join('')}</ul></div>`;
+          }
+          const gen = [org, prev, notes].filter(Boolean).length ? `<ul class="treat-list">${[org, prev, notes].filter(Boolean).join('')}</ul>` : '<div class="muted">No general items.</div>';
+          kbView.innerHTML = gen + chem;
+        }
+        kbSelect.addEventListener('change', () => renderKB(kbSelect.value));
+        if (labels.length) renderKB(labels[0]);
+      } catch(e){
+        kbView.textContent = 'Failed to load treatments.';
+      }
+    })();
+  </script>
+  </div>
+</body>
+</html>

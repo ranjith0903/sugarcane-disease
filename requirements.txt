@@ -1,0 +1,17 @@
+fastapi==0.115.2
+uvicorn==0.30.6
+pydantic==2.9.2
+pillow==10.4.0
+numpy==1.26.4
+torch==2.3.1
+torchvision==0.18.1
+albumentations==1.4.8
+scikit-learn==1.5.2
+matplotlib==3.9.2
+mlflow==2.16.2
+onnx==1.16.1
+onnxruntime==1.19.2
+python-multipart==0.0.9
+requests==2.32.3
+kaggle==1.6.17
+google-generativeai==0.8.2

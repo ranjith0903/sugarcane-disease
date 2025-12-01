@@ -1,0 +1,176 @@
+{
+  "Healthy": {
+    "notes": ["No disease detected. Maintain good agronomic practices."],
+    "preventive": [
+      "Use certified disease-free seed setts",
+      "Maintain field sanitation and remove crop residues",
+      "Monitor regularly for early symptoms"
+    ]
+  },
+  "RedRot": {
+    "organic": [
+      "Trichoderma harzianum seed sett treatment",
+      "Improve drainage; avoid waterlogging"
+    ],
+    "chemical": [
+      {
+        "name": "Carbendazim 50% WP",
+        "dose": "1 g/L water for sett treatment",
+        "instructions": "Prepare solution fresh. Dip or treat setts thoroughly before planting. Avoid contact with skin/eyes; wear gloves and mask.",
+        "buy": "https://www.google.com/search?q=Buy+Carbendazim+50%25+WP",
+        "buy_flipkart": "https://www.flipkart.com/search?q=Carbendazim+50%25+WP",
+        "buy_amazon": "https://www.amazon.in/s?k=Carbendazim+50%25+WP"
+      },
+      {
+        "name": "Propiconazole 25% EC",
+        "dose": "0.1% spray at early symptoms",
+        "instructions": "Mix 1 ml per liter (0.1%) unless local label differs. Spray in calm weather; avoid spraying before rain.",
+        "buy": "https://www.google.com/search?q=Buy+Propiconazole+25%25+EC",
+        "buy_flipkart": "https://www.flipkart.com/search?q=Propiconazole+25%25+EC",
+        "buy_amazon": "https://www.amazon.in/s?k=Propiconazole+25%25+EC"
+      }
+    ],
+    "preventive": [
+      "Use resistant varieties where available",
+      "Crop rotation and rogue infected clumps",
+      "Ensure balanced fertilization"
+    ]
+  },
+  "Smut": {
+    "organic": [
+      "Hot water treatment of seed setts (50–52°C for 30 minutes)",
+      "Remove and destroy smut whips early"
+    ],
+    "chemical": [
+      {
+        "name": "Carbendazim 50% WP",
+        "dose": "1 g/L sett treatment",
+        "instructions": "Hot-water treat setts first if applicable; then fungicide dip. Dispose leftover safely.",
+        "buy": "https://www.google.com/search?q=Buy+Carbendazim+50%25+WP",
+        "buy_flipkart": "https://www.flipkart.com/search?q=Carbendazim+50%25+WP",
+        "buy_amazon": "https://www.amazon.in/s?k=Carbendazim+50%25+WP"
+      }
+    ],
+    "preventive": [
+      "Use disease-free seed material",
+      "Field sanitation and resistant varieties"
+    ]
+  },
+  "Mosaic": {
+    "organic": [
+      "Rogue and destroy infected plants",
+      "Control aphid vectors biologically where possible"
+    ],
+    "chemical": [
+      {
+        "name": "Imidacloprid 17.8% SL",
+        "dose": "0.3 ml/L to control aphid vectors",
+        "instructions": "Target undersides of leaves. Do not spray during flowering. Rotate actives to prevent resistance.",
+        "buy": "https://www.google.com/search?q=Buy+Imidacloprid+17.8%25+SL",
+        "buy_flipkart": "https://www.flipkart.com/search?q=Imidacloprid+17.8%25+SL",
+        "buy_amazon": "https://www.amazon.in/s?k=Imidacloprid+17.8%25+SL"
+      }
+    ],
+    "preventive": [
+      "Plant certified virus-free setts",
+      "Vector monitoring and weed management"
+    ]
+  },
+  "Rust": {
+    "organic": [
+      "Remove severely affected leaves to reduce inoculum",
+      "Improve air circulation; avoid excessive nitrogen"
+    ],
+    "chemical": [
+      {
+        "name": "Propiconazole 25% EC",
+        "dose": "0.1% spray at first appearance",
+        "instructions": "Uniform cover spray. Avoid adjacent water bodies; maintain buffer.",
+        "buy": "https://www.google.com/search?q=Buy+Propiconazole+25%25+EC",
+        "buy_flipkart": "https://www.flipkart.com/search?q=Propiconazole+25%25+EC",
+        "buy_amazon": "https://www.amazon.in/s?k=Propiconazole+25%25+EC"
+      },
+      {
+        "name": "Hexaconazole 5% EC",
+        "dose": "0.1% spray, repeat at 10–14 days if needed",
+        "instructions": "Do not exceed label frequency. Rotate with different mode of action.",
+        "buy": "https://www.google.com/search?q=Buy+Hexaconazole+5%25+EC",
+        "buy_flipkart": "https://www.flipkart.com/search?q=Hexaconazole+5%25+EC",
+        "buy_amazon": "https://www.amazon.in/s?k=Hexaconazole+5%25+EC"
+      }
+    ],
+    "preventive": [
+      "Use tolerant/resistant varieties",
+      "Balanced fertilization and field sanitation"
+    ]
+  },
+  "Yellow": {
+    "notes": ["Yellow leaf symptoms can be nutrient-related or viral; confirm locally"],
+    "organic": [
+      "Foliar micronutrient correction if deficient (as per soil test)",
+      "Improve drainage to prevent stress"
+    ],
+    "chemical": [
+      {
+        "name": "If vector suspected (aphids)",
+        "dose": "Imidacloprid 17.8% SL at 0.3 ml/L",
+        "instructions": "Check for aphids before applying. Follow label PHI/REI.",
+        "buy": "https://www.google.com/search?q=Buy+Imidacloprid+17.8%25+SL",
+        "buy_flipkart": "https://www.flipkart.com/search?q=Imidacloprid+17.8%25+SL",
+        "buy_amazon": "https://www.amazon.in/s?k=Imidacloprid+17.8%25+SL"
+      }
+    ],
+    "preventive": [
+      "Soil and leaf testing; correct deficiencies",
+      "Use certified seed setts and manage vectors"
+    ]
+  },
+  "LeafScald": {
+    "organic": [
+      "Hot water treatment of setts (50–52°C for 30 minutes)",
+      "Rogue infected stools promptly"
+    ],
+    "chemical": [
+      {
+        "name": "Copper oxychloride 50% WP (for secondary infections)",
+        "dose": "2 g/L as protective spray",
+        "instructions": "Apply protectively; avoid mixing with strong alkali. Respect copper load limits.",
+        "buy": "https://www.google.com/search?q=Buy+Copper+oxychloride+50%25+WP",
+        "buy_flipkart": "https://www.flipkart.com/search?q=Copper+oxychloride+50%25+WP",
+        "buy_amazon": "https://www.amazon.in/s?k=Copper+oxychloride+50%25+WP"
+      }
+    ],
+    "preventive": [
+      "Use disease-free planting material",
+      "Sanitation and removal of volunteer plants"
+    ]
+  },
+  "Aphids": {
+    "organic": [
+      "Neem oil 3–5 ml/L with soap as sticker",
+      "Encourage natural predators (ladybird beetles)"
+    ],
+    "chemical": [
+      {
+        "name": "Imidacloprid 17.8% SL",
+        "dose": "0.3 ml/L foliar spray",
+        "instructions": "Spray early infestation; avoid drift to flowering strips.",
+        "buy": "https://www.google.com/search?q=Buy+Imidacloprid+17.8%25+SL",
+        "buy_flipkart": "https://www.flipkart.com/search?q=Imidacloprid+17.8%25+SL",
+        "buy_amazon": "https://www.amazon.in/s?k=Imidacloprid+17.8%25+SL"
+      },
+      {
+        "name": "Thiamethoxam 25% WG",
+        "dose": "0.2 g/L foliar spray",
+        "instructions": "Dissolve granules completely; adhere to re-entry interval.",
+        "buy": "https://www.google.com/search?q=Buy+Thiamethoxam+25%25+WG",
+        "buy_flipkart": "https://www.flipkart.com/search?q=Thiamethoxam+25%25+WG",
+        "buy_amazon": "https://www.amazon.in/s?k=Thiamethoxam+25%25+WG"
+      }
+    ],
+    "preventive": [
+      "Weed management to reduce alternate hosts",
+      "Avoid excessive nitrogen that favors aphids"
+    ]
+  }
+}
